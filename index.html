@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf5fb">
+<title>سامانه ثبت نمرات دانش‌آموزان</title>
+<style>
+:root{--navy:#244d6c;--blue:#eaf5fb;--line:#d9e4ec;--green:#16864b;--red:#c83d45;--ink:#243746;--muted:#708392;--paper:#fff;--bg:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#e5f4fb,#fff);border-bottom:1px solid var(--line);padding:22px 16px;text-align:center}
+h1{font-size:clamp(20px,4vw,28px);color:var(--navy);margin:0 0 7px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:1000px;margin:22px auto;padding:0 14px 40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #1e49600b;margin-bottom:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+input,select,textarea{font:inherit;border:1px solid #ccd8e1;border-radius:10px;padding:12px;background:#fff;color:var(--ink);width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6b9fbe;box-shadow:0 0 0 3px #6b9fbe22}
+.search{max-width:360px}.btn{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:var(--navy);color:white}.soft{background:#eaf3f8;color:var(--navy)}.danger{background:#fff0f0;color:var(--red);border:1px solid #f2c8ca}.success{background:#e8f7ee;color:var(--green)}.small{padding:8px 11px;font-size:13px}
+table{width:100%;border-collapse:collapse}th{background:#eff7fb;color:var(--navy);font-weight:bold}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right}tbody tr:nth-child(even){background:#fbfcfd}.num{color:var(--navy);font-weight:bold;width:42px}.student-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:12px;background:#eef3f6;color:#526979}
+.hidden{display:none!important}.back{margin-bottom:14px}.section-title{color:var(--navy);font-size:18px;margin:0 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.tab{background:#eef4f7;color:#456176}.tab.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:7px}.field label{font-size:13px;color:#526979;font-weight:bold}.wide{grid-column:1/-1}
+.choice{display:flex;gap:10px;flex-wrap:wrap}.choice button{flex:1;min-width:130px;padding:14px}.positive{background:#e5f7eb;color:#11753e;border:2px solid #a9dfbd}.negative{background:#fff0f0;color:#b52e38;border:2px solid #efb8bc}
+.records{display:grid;gap:9px}.record{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.record strong{display:block;margin-bottom:5px}.record small{color:var(--muted)}.record .amount{font-weight:bold;white-space:nowrap}.record.pos .amount{color:var(--green)}.record.neg .amount{color:var(--red)}.record.delete-ready .delete-record-btn{display:inline-block}.record[data-record-index]{-webkit-user-select:none;user-select:none}.record-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.delete-record-btn{display:none}
+.empty{text-align:center;color:var(--muted);padding:25px}.summary{display:flex;gap:10px;flex-wrap:wrap}.summary>div{background:#f2f7fa;border-radius:12px;padding:12px 16px;min-width:130px}.summary b{display:block;font-size:22px;color:var(--navy);margin-top:4px}
+.modal{position:fixed;inset:0;background:#10253688;display:grid;place-items:center;padding:18px;z-index:10}.dialog{background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%}.dialog h3{margin-top:0;color:var(--navy)}.dialog-actions{display:flex;gap:8px;margin-top:16px}.dialog-actions button{flex:1}
+.notice{background:#fff9e9;border:1px solid #f0dfad;border-radius:12px;padding:12px;color:#775d19;font-size:13px;line-height:1.9}
+footer{text-align:center;color:#82929d;font-size:12px;padding:10px}
+@media(max-width:650px){main{padding:0 9px 30px}.panel{padding:13px}th,td{padding:10px 7px;font-size:13px}.grid{grid-template-columns:1fr}.search{max-width:none;width:100%}.toolbar{align-items:stretch}.toolbar .btn{flex:1}.student-actions .btn{flex:1}.record{flex-direction:column}}
+@media print{header,.toolbar,.back,.tabs,.btn,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0}main{max-width:none}}
+
+#loginGate{position:fixed;inset:0;background:#eaf3f8;z-index:30;display:grid;place-items:center;padding:18px}.login-card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;width:min(400px,100%);box-shadow:0 12px 40px #244d6c18}.login-card h2{color:var(--navy)}.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:12px 0}.toolgrid button{min-height:44px}.medal{font-size:20px}.rankrow{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+
+/* اعلان‌ها، منوی کناری و پروفایل */
+.top-actions{position:fixed;top:12px;left:12px;z-index:60;display:flex;gap:8px;direction:ltr}
+.top-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--navy);font-size:23px;cursor:pointer;box-shadow:0 3px 12px #16283a18;position:relative}
+.notification-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#d52f3b;color:white;font: bold 11px Tahoma;display:grid;place-items:center;border:2px solid white}
+.side-menu{position:fixed;z-index:80;top:0;right:0;width:min(310px,86vw);height:100vh;background:white;box-shadow:-10px 0 30px #152b3b30;padding:18px;display:flex;flex-direction:column;gap:10px}
+.side-menu>button{padding:14px;border:1px solid var(--line);border-radius:11px;background:#f4f8fa;color:var(--navy);font:inherit;text-align:right;cursor:pointer}
+.menu-head{display:flex;justify-content:space-between;align-items:center;color:var(--navy);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.menu-head button{border:0;background:transparent;font-size:25px}
+.profile-panel,.notifications-panel{position:fixed;z-index:70;inset:68px 12px 12px;overflow:auto;background:#eaf1f5ee;padding:10px;border-radius:16px}
+.profile-panel{z-index:75}.notifications-panel .panel,.profile-panel .panel{max-width:760px;margin:10px auto}
+.notification-item{border:1px solid var(--line);border-right:4px solid #7ba7c2;border-radius:12px;padding:12px;background:#fff}
+.notification-item.unread{border-right-color:#d52f3b;background:#fffafa}
+.notification-item.warning{border-right-color:#d52f3b;background:#fff5f5}
+.notification-item small{display:block;color:var(--muted);margin-top:5px}
+@media(max-width:650px){.top-actions{top:7px;left:7px}.top-icon{width:38px;height:38px}header{padding-left:100px!important}.profile-panel,.notifications-panel{inset:58px 6px 6px}}
+/* نشان سامانه در گوشه بالا-راست تمام صفحه‌ها، از جمله صفحه ورود */
+.site-logo{position:fixed;top:10px;right:10px;width:86px;height:86px;object-fit:contain;z-index:50;filter:drop-shadow(0 3px 8px #16283a30);pointer-events:none}
+header{padding-right:108px;padding-left:108px}
+#loginGate{padding-top:112px}
+@media(max-width:650px){.site-logo{width:62px;height:62px;top:6px;right:6px}header{padding:76px 12px 18px}#loginGate{padding-top:82px}}
+</style>
+</head>
+<body>
+<div class="top-actions">
+ <button class="top-icon" id="bellButton" onclick="openNotifications()" aria-label="اعلانات">♧<span id="notificationCount" class="notification-count hidden">0</span></button>
+ <button class="top-icon" id="menuButton" onclick="toggleMenu()" aria-label="منو">☰</button>
+</div>
+<aside id="sideMenu" class="side-menu hidden">
+ <div class="menu-head"><strong>منوی سامانه</strong><button onclick="toggleMenu()">×</button></div>
+ <button onclick="openProfile()">پروفایل معلم</button>
+ <button onclick="goHome();toggleMenu()">فهرست دانش‌آموزان</button>
+ <button onclick="openNotifications();toggleMenu()">اعلانات</button>
+</aside>
+<section id="profilePanel" class="profile-panel hidden">
+ <div class="panel"><div class="toolbar"><h2 class="section-title">پروفایل معلم</h2><button class="btn soft" onclick="closeProfile()">بستن</button></div>
+  <div class="grid">
+   <div class="field"><label>نام معلم</label><input id="teacherFirstName" placeholder="نام"></div>
+   <div class="field"><label>نام خانوادگی معلم</label><input id="teacherLastName" placeholder="نام خانوادگی"></div>
+   <div class="field"><label>نام کلاس</label><input id="teacherClassName" placeholder="مثلاً چهارم ۱"></div>
+   <div class="field"><label>نام مدرسه</label><input id="teacherSchoolName" placeholder="نام مدرسه"></div>
+   <div class="field wide"><button class="btn primary" onclick="saveProfile()">ذخیره پروفایل</button></div>
+  </div>
+ </div>
+</section>
+<section id="notificationsPanel" class="notifications-panel hidden">
+ <div class="panel"><div class="toolbar"><h2 class="section-title">اعلانات</h2><div><button class="btn soft small" onclick="markAllRead()">خواندن همه</button> <button class="btn soft small" onclick="closeNotifications()">بستن</button></div></div>
+ <div id="notificationsList" class="records"></div></div>
+</section>
+<img class="site-logo" src="logo-samaneh.png" alt="لوگوی سامانه ثبت نمرات دانش‌آموزان" title="سامانه ثبت نمرات دانش‌آموزان">
+<header><h1>سامانه ثبت نمرات دانش‌آموزان</h1><p>مدیریت نمرات درسی، امتیازهای انضباطی و سوابق جلسات با والدین</p></header>
+<div id="loginGate"><form id="teacherLoginForm" class="login-card" action="" method="post" autocomplete="on"><h2>ورود معلم</h2><p>برای مشاهده و مدیریت اطلاعات کلاس، رمز عبور را وارد کنید.</p><label for="loginPass" style="display:block;text-align:right;margin:10px 0 5px">رمز عبور</label><input id="loginPass" name="password" type="password" autocomplete="current-password" inputmode="numeric" placeholder="رمز عبور" required style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px"><button class="btn primary" type="submit" style="width:100%;margin-top:12px">ورود به سامانه</button><small style="display:block;color:#708392;margin-top:12px">رمز اولیه: 1234 · پس از ورود آن را تغییر دهید.</small><p id="loginError" style="color:#c83d45"></p></form></div>
+<main>
+<section id="home" class="panel">
+ <div class="toolbar"><div><h2 class="section-title">فهرست دانش‌آموزان</h2><span class="badge" id="countBadge">۳۰ دانش‌آموز</span></div><input id="search" class="search" placeholder="جست‌وجوی نام یا نام خانوادگی..." oninput="renderStudents()"></div>
+ <div class="toolgrid"><button class="btn danger" onclick="confirmClear()">پاکسازی نمرات و سوابق</button><button class="btn soft" onclick="window.print()">چاپ فهرست</button><button class="btn soft" onclick="showRanking()">🏆 رتبه‌بندی و مدال‌ها</button><button class="btn soft" onclick="showReports()">📅 گزارش روزانه / ماهانه</button><button class="btn soft" onclick="exportBackup()">⬇ پشتیبان‌گیری</button><button class="btn soft" onclick="document.getElementById('backupFile').click()">⬆ بازیابی پشتیبان</button><button class="btn soft" onclick="showTrash()">🗑 سطل بازیابی</button><button class="btn soft" onclick="changePassword()">🔐 تغییر رمز معلم</button></div><input id="backupFile" type="file" accept="application/json" class="hidden" onchange="importBackup(event)"><div id="alertsBox"></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>ردیف</th><th>نام خانوادگی</th><th>نام</th><th>عملیات</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+ <p class="notice">با انتخاب علامت + وارد پرونده دانش‌آموز شوید. دکمه «برگه» تمام نمرات، امتیازهای مثبت و منفی و جلسات ثبت‌شده را نمایش می‌دهد.</p>
+</section>
+<section id="detail" class="hidden">
+ <button class="btn soft back" onclick="goHome()">← بازگشت به فهرست</button>
+ <div class="panel">
+  <h2 class="section-title" id="studentTitle"></h2>
+  <div class="summary" id="studentSummary"></div>
+  <div class="tabs"><button class="btn tab active" id="tabLessons" onclick="showTab('lessons')">بخش درسی</button><button class="btn tab" id="tabBehavior" onclick="showTab('behavior')">بخش انضباطی</button></div>
+  <div id="lessonsPane">
+   <h3 class="section-title">ثبت نمره درسی</h3>
+   <div class="grid">
+    <div class="field"><label>نام درس پایه چهارم</label><select id="lesson"><option>فارسی</option><option>نگارش</option><option>ریاضی</option><option>علوم تجربی</option><option>مطالعات اجتماعی</option><option>هدیه‌های آسمان</option><option>قرآن</option><option>هنر</option><option>تربیت بدنی</option><option>تفکر و پژوهش</option></select></div>
+    <div class="field"><label>نمره</label><input id="lessonScore" placeholder="مثلاً ۲۰ یا ۱۷٫۵" inputmode="decimal"></div>
+    <div class="field wide"><label>توضیحات (اختیاری)</label><textarea id="lessonNote" rows="2" placeholder="دلیل یا توضیح ثبت نمره..."></textarea></div>
+    <div class="field wide"><label>نوع ثبت را معلم انتخاب کند</label><div class="choice"><button class="btn positive" onclick="addRecord('lesson','positive')">＋ مثبت / تشویقی</button><button class="btn negative" onclick="addRecord('lesson','negative')">− منفی / کاهشی</button></div></div>
+   </div>
+   <div class="field" style="margin-top:15px"><label>جلسه با والدین</label><input id="meetingNote" placeholder="موضوع جلسه (اختیاری)"><button class="btn soft" onclick="addMeeting()">ثبت جلسه با والدین</button></div>
+  </div>
+  <div id="behaviorPane" class="hidden">
+   <h3 class="section-title">ثبت امتیاز انضباطی</h3>
+   <div class="grid"><div class="field wide"><label>توضیحات رفتار</label><textarea id="behaviorNote" rows="3" placeholder="مثلاً همکاری با دوستان، بی‌نظمی، مسئولیت‌پذیری..."></textarea></div>
+   <div class="field wide"><label>نوع ثبت را معلم انتخاب کند</label><div class="choice"><button class="btn positive" onclick="addRecord('behavior','positive')">＋ مثبت / تشویقی</button><button class="btn negative" onclick="addRecord('behavior','negative')">− منفی / کاهشی</button></div></div></div>
+  </div>
+ </div>
+ <div class="panel"><h3 class="section-title">آخرین سوابق این دانش‌آموز</h3><div id="recentRecords" class="records"></div></div>
+</section>
+<section id="ranking" class="hidden"><button class="btn soft back" onclick="goHome()">← بازگشت</button><div class="panel"><h2 class="section-title">رتبه‌بندی دانش‌آموزان</h2><p class="notice">مدال‌ها بر اساس امتیاز خالص (تعداد مثبت منهای تعداد منفی) محاسبه می‌شوند: برنزی از ۳، نقره‌ای از ۶ و طلایی از ۱۰ امتیاز.</p><div id="rankingList"></div></div></section>
+<section id="reports" class="hidden"><button class="btn soft back" onclick="goHome()">← بازگشت</button><div class="panel"><h2 class="section-title">گزارش روزانه و ماهانه</h2><div class="grid"><div class="field"><label>بازه گزارش</label><select id="reportPeriod" onchange="renderPeriodReport()"><option value="day">امروز</option><option value="month">ماه جاری</option><option value="all">همه سوابق</option></select></div></div><div id="periodReport" class="records" style="margin-top:14px"></div></div></section>
+<section id="trash" class="hidden"><button class="btn soft back" onclick="goHome()">← بازگشت</button><div class="panel"><h2 class="section-title">سطل بازیابی</h2><p class="notice">موارد حذف‌شده را می‌توانید به پرونده دانش‌آموز برگردانید.</p><div id="trashList" class="records"></div></div></section>
+<section id="report" class="hidden">
+ <button class="btn soft back" onclick="goHome()">← بازگشت به فهرست</button>
+ <div class="panel"><h2 class="section-title" id="reportTitle">کارنامه دانش‌آموز</h2><button class="btn soft" onclick="window.print()">چاپ / ذخیره کارنامه به PDF</button><div id="reportSummary" class="summary"></div><h3 class="section-title" style="margin-top:20px">تمام سوابق ثبت‌شده</h3><div id="allRecords" class="records"></div></div>
+</section>
+</main>
+<footer>سامانه ثبت نمرات دانش‌آموزان · نسخه اولیه قابل اجرا در مرورگر</footer>
+<div id="modal" class="modal hidden"><div class="dialog"><h3>تأیید پاکسازی</h3><p>آیا مطمئن هستید؟ تمام نمرات درسی، امتیازهای انضباطی و سوابق جلسات با والدین پاک می‌شوند. اسامی دانش‌آموزان باقی می‌مانند.</p><div class="dialog-actions"><button class="btn danger" onclick="clearAll()">بله، پاکسازی شود</button><button class="btn soft" onclick="closeModal()">انصراف</button></div></div></div>
+<script>
+const initialStudents = [
+["بیات","آرین"],["جعفری","احمدرضا"],["اسفندیاری خالدی","رادین"],["زی نوری","ماهور"],["عصاران خان رودی","یاشار"],["جابرین","محمدطاها"],["شفیعی","محمدطاها"],["پیرايش فرجی","شاهین"],["محمدی پور","جانبار"],["تفرج","تیام"],["سقا","عرشیا"],["عیدانی","امیرعلی"],["شریفی","آران"],["بنازاده","امیرحسام"],["علامه","سیدعلی"],["صفرخانی","امیرعلی"],["رنجبر","یزدان"],["درویش","فرهام"],["رحیمی شهریور","آرمان"],["شرفی علی آبادی","ژیار"],["قاسمی","بردیا"],["صالحی","سامیار"],["نیک انجام","مانی"],["قدرتی پیله رود","آراد"],["یونسی پورکورگاه","آراد"],["حسن زاده","ماهان"],["آلیلو","امیرمحمد"],["آلیلو","امیرعلی"],["محمدی","فرسام"],["محمودی نیا","ماهور"]
+];
+let students = JSON.parse(localStorage.getItem('students-v1')||'null') || initialStudents.map((s,i)=>({id:i+1,last:s[0],first:s[1]}));
+let records = JSON.parse(localStorage.getItem('records-v1')||'{}');
+let meetings = JSON.parse(localStorage.getItem('meetings-v1')||'{}');
+let trash = JSON.parse(localStorage.getItem('trash-v1')||'[]');
+let notifications = JSON.parse(localStorage.getItem('notifications-v1')||'[]');
+let teacherProfile = JSON.parse(localStorage.getItem('teacher-profile-v1')||'{}');
+let currentId=null, currentTab='lessons';
+function save(){localStorage.setItem('students-v1',JSON.stringify(students));localStorage.setItem('records-v1',JSON.stringify(records));localStorage.setItem('meetings-v1',JSON.stringify(meetings));localStorage.setItem('trash-v1',JSON.stringify(trash));localStorage.setItem('notifications-v1',JSON.stringify(notifications));localStorage.setItem('teacher-profile-v1',JSON.stringify(teacherProfile))}
+function addNotification(title,message,warning=false,beep=false){notifications.unshift({id:Date.now()+Math.random(),title,message,date:new Date().toLocaleString('fa-IR'),warning,read:false});save();updateNotificationBadge();if(beep)playAlertSound()}
+function playAlertSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();[0,1].forEach((n)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=n?880:660;g.gain.setValueAtTime(.0001,ctx.currentTime+n*.18);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+n*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+n*.18+.16);o.start(ctx.currentTime+n*.18);o.stop(ctx.currentTime+n*.18+.17)});setTimeout(()=>ctx.close(),700)}catch(e){}}
+function updateNotificationBadge(){const n=notifications.filter(x=>!x.read).length,b=document.getElementById('notificationCount');b.textContent=n;b.classList.toggle('hidden',n===0)}
+function openNotifications(){document.getElementById('notificationsPanel').classList.remove('hidden');renderNotifications()}
+function closeNotifications(){document.getElementById('notificationsPanel').classList.add('hidden')}
+function renderNotifications(){const el=document.getElementById('notificationsList');el.innerHTML=notifications.map(x=>`<div class="notification-item ${x.read?'':'unread'} ${x.warning?'warning':''}"><strong>${esc(x.title)}</strong><div>${esc(x.message)}</div><small>${esc(x.date)} · ${x.read?'خوانده‌شده':'خوانده‌نشده'}</small><div class="record-actions"><button class="btn soft small" onclick="markNotificationRead('${x.id}')">علامت‌گذاری به‌عنوان خوانده‌شده</button></div></div>`).join('')||'<div class="empty">هنوز اعلانی ثبت نشده است.</div>'}
+function markNotificationRead(id){const x=notifications.find(n=>String(n.id)===String(id));if(x)x.read=true;save();renderNotifications();updateNotificationBadge()}
+function markAllRead(){notifications.forEach(x=>x.read=true);save();renderNotifications();updateNotificationBadge()}
+function toggleMenu(){document.getElementById('sideMenu').classList.toggle('hidden')}
+function openProfile(){document.getElementById('sideMenu').classList.add('hidden');document.getElementById('profilePanel').classList.remove('hidden');document.getElementById('teacherFirstName').value=teacherProfile.first||'';document.getElementById('teacherLastName').value=teacherProfile.last||'';document.getElementById('teacherClassName').value=teacherProfile.className||'';document.getElementById('teacherSchoolName').value=teacherProfile.school||''}
+function closeProfile(){document.getElementById('profilePanel').classList.add('hidden')}
+function saveProfile(){teacherProfile={first:document.getElementById('teacherFirstName').value.trim(),last:document.getElementById('teacherLastName').value.trim(),className:document.getElementById('teacherClassName').value.trim(),school:document.getElementById('teacherSchoolName').value.trim()};save();alert('پروفایل معلم ذخیره شد.');closeProfile()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sortedStudents(){return [...students].sort((a,b)=>a.last.localeCompare(b.last,'fa')||a.first.localeCompare(b.first,'fa'))}
+function renderStudents(){const q=(document.getElementById('search').value||'').trim();let list=sortedStudents().filter(s=>(s.last+' '+s.first).includes(q));document.getElementById('countBadge').textContent=students.length+' دانش‌آموز';document.getElementById('studentRows').innerHTML=list.map((s,i)=>`<tr><td class="num">${i+1}</td><td>${esc(s.last)}</td><td>${esc(s.first)}</td><td><div class="student-actions"><button class="btn success small" onclick="openStudent(${s.id})" title="ثبت نمره">＋</button><button class="btn soft small" onclick="openReport(${s.id})">برگه</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">دانش‌آموزی پیدا نشد.</td></tr>'}
+function student(id){return students.find(s=>s.id===id)}
+function getRecords(id){return records[id]||[]}
+function getMeetings(id){return meetings[id]||[]}
+function scoreTotals(id){let r=getRecords(id);return {pos:r.filter(x=>x.type==='positive').length,neg:r.filter(x=>x.type==='negative').length,net:r.reduce((a,x)=>a+(x.type==='positive'?1:-1),0)}}
+function openStudent(id){currentId=id;document.getElementById('home').classList.add('hidden');document.getElementById('report').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');let s=student(id);document.getElementById('studentTitle').textContent=s.first+' '+s.last;showTab('lessons');renderRecent();renderSummary('studentSummary',id)}
+function goHome(){currentId=null;hideSections();document.getElementById('home').classList.remove('hidden');renderStudents()}
+function showTab(tab){currentTab=tab;document.getElementById('lessonsPane').classList.toggle('hidden',tab!=='lessons');document.getElementById('behaviorPane').classList.toggle('hidden',tab!=='behavior');document.getElementById('tabLessons').classList.toggle('active',tab==='lessons');document.getElementById('tabBehavior').classList.toggle('active',tab==='behavior')}
+function addRecord(section,type){let score='',note='';if(section==='lesson'){score=document.getElementById('lessonScore').value.trim();note=document.getElementById('lessonNote').value.trim();if(!score){alert('لطفاً نمره را وارد کنید.');return}if(!/^[0-9۰-۹٠-٩]+([٫.,][0-9۰-۹٠-٩]+)?$/.test(score)){alert('نمره را به‌صورت عدد وارد کنید.');return}}else{note=document.getElementById('behaviorNote').value.trim();if(!note){alert('لطفاً توضیح رفتار را بنویسید.');return}}
+let item={section,type,lesson:section==='lesson'?document.getElementById('lesson').value:'',score,note,date:new Date().toLocaleString('fa-IR')};records[currentId]=getRecords(currentId).concat(item);const s=student(currentId),studentName=s.first+' '+s.last;addNotification(type==='negative'?'ثبت امتیاز منفی':'ثبت نمره / امتیاز',studentName+' — '+(section==='lesson'?'درس '+item.lesson+'، نمره '+score:(type==='positive'?'امتیاز مثبت':'امتیاز منفی'))+(note?' — '+note:''));const negatives=getRecords(currentId).filter(x=>x.type==='negative').length;if(type==='negative'&&negatives===3)addNotification('هشدار مهم: سه امتیاز منفی',studentName+' به ۳ امتیاز منفی رسیده است. پرونده دانش‌آموز را بررسی کنید.',true,true);save();if(section==='lesson'){document.getElementById('lessonScore').value='';document.getElementById('lessonNote').value=''}else document.getElementById('behaviorNote').value='';renderRecent();renderSummary('studentSummary',currentId);alert('ثبت شد.')}
+function addMeeting(){let note=document.getElementById('meetingNote').value.trim();meetings[currentId]=getMeetings(currentId).concat({note,date:new Date().toLocaleString('fa-IR')});const s=student(currentId);addNotification('ثبت جلسه با والدین',(s.first+' '+s.last)+(note?' — '+note:''));save();document.getElementById('meetingNote').value='';renderRecent();alert('جلسه با والدین ثبت شد.')}
+function recordHTML(x,index){let label=x.section==='lesson'?'درسی':'انضباطی';let kind=x.type==='positive'?'مثبت / تشویقی':'منفی / کاهشی';let detail=x.section==='lesson'?`درس: ${esc(x.lesson)} · نمره: ${esc(x.score)}`: 'رفتار انضباطی';return `<div class="record ${x.type==='positive'?'pos':'neg'}" data-record-index="${index}"><div><strong>${label} — ${kind}</strong><div>${detail}</div>${x.note?`<div>${esc(x.note)}</div>`:''}<small>${esc(x.date)}</small><div class="record-actions"><button class="btn danger small delete-record-btn" onclick="moveRecordToTrash(${index},event)">حذف نمره</button></div></div><div class="amount">${x.type==='positive'?'+':'−'} ${x.score?esc(x.score):'ثبت'}</div></div>`}
+function renderRecent(){let r=getRecords(currentId).map((x,i)=>({x,i})).reverse().slice(0,8);let m=getMeetings(currentId).slice().reverse().slice(0,4).map(x=>`<div class="record"><div><strong>جلسه با والدین</strong>${x.note?`<div>${esc(x.note)}</div>`:''}<small>${esc(x.date)}</small></div><span class="badge">ثبت‌شده</span></div>`);document.getElementById('recentRecords').innerHTML=[...r.map(v=>recordHTML(v.x,v.i)),...m].join('')||'<div class="empty">هنوز سابقه‌ای ثبت نشده است.</div>';enableHoldDelete(document.getElementById('recentRecords'))}
+function renderSummary(target,id){let t=scoreTotals(id);document.getElementById(target).innerHTML=`<div>تعداد مثبت<b style="color:var(--green)">${t.pos}</b></div><div>تعداد منفی<b style="color:var(--red)">${t.neg}</b></div><div>جلسات والدین<b>${getMeetings(id).length}</b></div>`}
+function openReport(id){currentId=id;let s=student(id);document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('report').classList.remove('hidden');document.getElementById('reportTitle').textContent='کارنامه: '+s.first+' '+s.last;renderSummary('reportSummary',id);let all=[...getRecords(id).map((x,i)=>({html:recordHTML(x,i),date:x.date})),...getMeetings(id).map(x=>({html:`<div class="record"><div><strong>جلسه با والدین</strong>${x.note?`<div>${esc(x.note)}</div>`:''}<small>${esc(x.date)}</small></div><span class="badge">ثبت‌شده</span></div>`,date:x.date}))];document.getElementById('allRecords').innerHTML=all.map(x=>x.html).join('')||'<div class="empty">هنوز سابقه‌ای ثبت نشده است.</div>';enableHoldDelete(document.getElementById('allRecords'))}
+function enableHoldDelete(container){container.querySelectorAll('.record[data-record-index]').forEach(card=>{let timer=null;const reveal=()=>card.classList.add('delete-ready');card.addEventListener('pointerdown',()=>{timer=setTimeout(reveal,650)});['pointerup','pointerleave','pointercancel'].forEach(ev=>card.addEventListener(ev,()=>{if(timer){clearTimeout(timer);timer=null}}));card.addEventListener('contextmenu',e=>{e.preventDefault();reveal()})})}
+function moveRecordToTrash(index,event){if(event){event.stopPropagation();event.preventDefault()}let list=getRecords(currentId);if(index<0||index>=list.length)return;let item=list.splice(index,1)[0];trash.push({studentId:currentId,kind:'record',item,deletedAt:new Date().toLocaleString('fa-IR')});save();openReport(currentId);alert('این نمره به سطل بازیابی منتقل شد.')}
+function confirmClear(){document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function clearAll(){Object.keys(records).forEach(id=>(records[id]||[]).forEach(x=>trash.push({studentId:+id,kind:'record',item:x,deletedAt:new Date().toLocaleString('fa-IR')})));Object.keys(meetings).forEach(id=>(meetings[id]||[]).forEach(x=>trash.push({studentId:+id,kind:'meeting',item:x,deletedAt:new Date().toLocaleString('fa-IR')})));records={};meetings={};save();closeModal();alert('نمرات و سوابق به سطل بازیابی منتقل شدند؛ اسامی باقی ماندند.');goHome()}
+document.getElementById('teacherLoginForm').addEventListener('submit',function(event){event.preventDefault();login()});
+function login(){let pass=document.getElementById('loginPass').value;let saved=localStorage.getItem('teacher-pass')||'1234';if(pass===saved){sessionStorage.setItem('teacher-auth','yes');document.getElementById('loginGate').classList.add('hidden')}else document.getElementById('loginError').textContent='رمز عبور درست نیست.'}
+function changePassword(){let old=prompt('رمز فعلی را وارد کنید:');if(old===null)return;if(old!==(localStorage.getItem('teacher-pass')||'1234')){alert('رمز فعلی اشتباه است.');return}let n=prompt('رمز جدید را وارد کنید (حداقل ۴ نویسه):');if(!n||n.length<4){alert('رمز باید حداقل ۴ نویسه باشد.');return}localStorage.setItem('teacher-pass',n);alert('رمز جدید ذخیره شد.')}
+function exportBackup(){let data={students,records,meetings,trash,notifications,teacherProfile,exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='backup-student-grades.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.students||!d.records)throw Error();if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;students=d.students;records=d.records;meetings=d.meetings||{};trash=d.trash||[];notifications=d.notifications||[];teacherProfile=d.teacherProfile||{};save();updateNotificationBadge();renderStudents();alert('پشتیبان بازیابی شد.')}catch(_){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);e.target.value=''}
+function showRanking(){hideSections();document.getElementById('ranking').classList.remove('hidden');let list=students.map(s=>({s,t:scoreTotals(s.id)})).sort((a,b)=>b.t.net-a.t.net);document.getElementById('rankingList').innerHTML=list.map((x,i)=>{let medal=x.t.net>=10?'🥇 طلایی':x.t.net>=6?'🥈 نقره‌ای':x.t.net>=3?'🥉 برنزی':'—';return `<div class="rankrow"><span>${i+1}. ${esc(x.s.first+' '+x.s.last)} <small>${medal}</small></span><b>${x.t.net} امتیاز</b></div>`}).join('')}
+function showReports(){hideSections();document.getElementById('reports').classList.remove('hidden');renderPeriodReport()}
+function renderPeriodReport(){let mode=document.getElementById('reportPeriod').value,now=new Date(),today=now.toLocaleDateString('fa-IR'),month=today.split('/').slice(0,2).join('/'),rows=[];students.forEach(s=>{getRecords(s.id).forEach(x=>{let ds=(x.date||'').split(',')[0].trim();if(mode==='all'||(mode==='day'&&ds===today)||(mode==='month'&&ds.startsWith(month)))rows.push(`<div class="record"><div><strong>${esc(s.first+' '+s.last)} — ${x.section==='lesson'?'درسی':'انضباطی'} / ${x.type==='positive'?'مثبت':'منفی'}</strong><div>${esc(x.lesson||x.note||'')}</div><small>${esc(x.date)}</small></div></div>`)});getMeetings(s.id).forEach(x=>{let ds=(x.date||'').split(',')[0].trim();if(mode==='all'||(mode==='day'&&ds===today)||(mode==='month'&&ds.startsWith(month)))rows.push(`<div class="record"><div><strong>${esc(s.first+' '+s.last)} — جلسه با والدین</strong><small>${esc(x.date)}</small></div></div>`)})});document.getElementById('periodReport').innerHTML=rows.join('')||'<div class="empty">در این بازه سابقه‌ای ثبت نشده است.</div>'}
+function parseFaDate(str){try{let p=str.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);if(!p)return null;let gy=+p[1]+621,gm=+p[2],gd=+p[3];return new Date(gy,gm-1,gd)}catch(_){return null}}
+function showTrash(){hideSections();document.getElementById('trash').classList.remove('hidden');document.getElementById('trashList').innerHTML=trash.map((x,i)=>`<div class="record"><div><strong>${esc(student(x.studentId)?.first+' '+student(x.studentId)?.last||'دانش‌آموز')} — ${x.kind==='meeting'?'جلسه والدین':'نمره / امتیاز'}</strong><small>حذف‌شده در: ${esc(x.deletedAt)}</small></div><div class="record-actions"><button class="btn success small" onclick="restoreTrash(${i})">بازیابی</button><button class="btn danger small" onclick="deleteTrashPermanently(${i})">حذف دائمی</button></div></div>`).join('')||'<div class="empty">سطل بازیابی خالی است.</div>'}
+function restoreTrash(i){let x=trash.splice(i,1)[0];if(x.kind==='meeting')meetings[x.studentId]=(meetings[x.studentId]||[]).concat(x.item);else records[x.studentId]=(records[x.studentId]||[]).concat(x.item);save();showTrash()}
+function deleteTrashPermanently(i){if(!confirm('این مورد برای همیشه حذف شود؟ امکان بازیابی آن دیگر وجود ندارد.'))return;trash.splice(i,1);save();showTrash()}
+function hideSections(){['home','detail','report','ranking','reports','trash'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function checkAlerts(){let a=[];students.forEach(s=>{let r=getRecords(s.id),neg=r.filter(x=>x.type==='negative').length;if(neg>=3)a.push(`<div class="notice">هشدار: ${esc(s.first+' '+s.last)} تا کنون ${neg} مورد امتیاز منفی ثبت‌شده دارد.</div>`)});document.getElementById('alertsBox').innerHTML=a.join('')}
+const oldRenderStudents=renderStudents;renderStudents=function(){oldRenderStudents();checkAlerts()};
+if(sessionStorage.getItem('teacher-auth')==='yes')document.getElementById('loginGate').classList.add('hidden');
+renderStudents();updateNotificationBadge();
+</script>
+</body></html>
